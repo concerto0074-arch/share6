@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共享储物柜 · 登录</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 20% 0%, #eef2ff, #fff)
+    }
+
+    .brand {
+      font-weight: 700
+    }
+
+    .card-login {
+      max-width: 420px
+    }
+
+    .hover-shadow:hover {
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, .08)
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, .7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999
+    }
+  </style>
+</head>
+
+<body class="d-flex align-items-center">
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-snowflake text-primary me-2"></i>
+      <span class="brand">共享储物柜管理平台</span>
+    </div>
+    <div class="mx-auto card card-login p-4 hover-shadow">
+      <h5 class="mb-3">账号登录</h5>
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="form-label">账号</label>
+          <input type="text" class="form-control" placeholder="学号/手机号" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">密码</label>
+          <input type="password" class="form-control" placeholder="••••••" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">地图 API Key（可选，支持高德）</label>
+          <input type="text" id="amapKeyInput" class="form-control" placeholder="例如：6124c3..." value="">
+          <div class="form-text">如填写，将在后台页面显示真实地图底图。</div>
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket me-1"></i> 登录</button>
+          <button class="btn btn-outline-secondary" type="button" id="qrBtn"><i class="fa-solid fa-qrcode me-1"></i>
+            扫码登录</button>
+        </div>
+      </form>
+      <div class="small text-muted mt-3">随便输入即可登录，演示用途</div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loading">
+    <div class="spinner-border text-primary" role="status"></div>
+    <span class="ms-2">加载中...</span>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('loading')
+    const persistKey = () => {
+      const val = document.getElementById('amapKeyInput').value.trim()
+      if (val) localStorage.setItem('AMAP_KEY', val)
+    }
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault()
+      persistKey()
+      overlay.style.display = 'flex'
+      setTimeout(() => { window.location.href = './dashboard.html' }, 900)
+    })
+    document.getElementById('qrBtn').addEventListener('click', () => {
+      persistKey()
+      overlay.style.display = 'flex'
+      setTimeout(() => { window.location.href = './dashboard.html' }, 900)
+    })
+  </script>
+</body>
+
+</html>
